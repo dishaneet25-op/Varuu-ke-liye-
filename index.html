@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wake Up</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial;
+  text-align: center;
+  overflow: hidden;
+}
+
+#text {
+  font-size: 30px;
+  opacity: 0;
+  transition: all 0.5s;
+}
+
+/* Glitch effect */
+.glitch {
+  animation: glitch 0.3s infinite;
+}
+@keyframes glitch {
+  0% { transform: translate(2px, 0); }
+  25% { transform: translate(-2px, 0); }
+  50% { transform: translate(2px, 2px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(2px, 0); }
+}
+
+/* Flash */
+.flash {
+  animation: flash 0.2s;
+}
+@keyframes flash {
+  from { background: white; }
+  to { background: black; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<audio id="bg" src="https://www.soundjay.com/ambient/clock-ticking-01.mp3" loop></audio>
+<audio id="beep" src="https://www.soundjay.com/buttons/beep-07.mp3"></audio>
+
+<script>
+let text = document.getElementById("text");
+let bg = document.getElementById("bg");
+let beep = document.getElementById("beep");
+
+bg.volume = 0.3;
+
+function vibrate() {
+  if (navigator.vibrate) {
+    navigator.vibrate([200, 100, 200]);
+  }
+}
+
+function show(msg, color="white", glitch=false) {
+  text.style.opacity = 0;
+
+  setTimeout(() => {
+    text.innerHTML = msg;
+    text.style.color = color;
+    text.style.opacity = 1;
+
+    if (glitch) {
+      text.classList.add("glitch");
+      setTimeout(() => text.classList.remove("glitch"), 800);
+    }
+
+    beep.play();
+    vibrate();
+    document.body.classList.add("flash");
+    setTimeout(() => document.body.classList.remove("flash"), 200);
+
+  }, 400);
+}
+
+/* Start */
+setTimeout(() => {
+  bg.play();
+  show("uthiye suar ji kitna sona hai 😴", "white", true);
+}, 1000);
+
+/* Countdown simulation */
+let days = 24;
+let countdown = setInterval(() => {
+  days--;
+  if (days > 20) {
+    show(days + " din baaki hai... ⏳", "yellow");
+  } else if (days > 10) {
+    show(days + " din baaki... ab serious ho jao 😶", "orange", true);
+  } else if (days > 3) {
+    show(days + " DIN!!! 😨", "red", true);
+  } else if (days > 0) {
+    show("BAS " + days + " DIN 😱", "red", true);
+  } else {
+    clearInterval(countdown);
+    show("ABHI NAHI PADHE TOH... 😈", "red", true);
+
+    setTimeout(() => {
+      show("<h1 style='color:red;font-size:50px'>PADH LIJIYE AAB SUAR 🐷🔥</h1>", "red", true);
+    }, 2000);
+  }
+}, 1200);
+
+</script>
+
+</body>
+</html>
